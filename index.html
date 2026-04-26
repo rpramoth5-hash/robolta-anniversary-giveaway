@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robolta R6 PRO — Win Smarter Cleaning 🤖</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0B0D11;--card:#13161D;--card-l:#1A1E28;--gold:#D4A853;--gold-l:#F0D48A;--teal:#06B6D4;--green:#10B981;--white:#F1F5F9;--slate:#8892A4;--red:#EF4444;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 30%,#1A1E28 0%,var(--bg) 70%);}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(212,168,83,0.06),transparent 50%);}
+
+  .hero-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--bg);padding:.35rem 1.1rem;border-radius:4px;font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeIn .8s ease .3s both;}
+  .hero h1{position:relative;z-index:2;font-size:clamp(2.2rem,7vw,4rem);font-weight:900;line-height:1.05;margin-bottom:.5rem;animation:slideUp .8s ease .5s both;
+    background:linear-gradient(135deg,var(--white),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-sub{position:relative;z-index:2;font-size:.9rem;color:var(--slate);max-width:400px;line-height:1.6;margin:0 auto 2rem;animation:slideUp .8s ease .7s both;}
+
+  /* Product SVG */
+  .product-hero{position:relative;z-index:2;margin-bottom:2rem;animation:slideUp .8s ease .8s both;}
+
+  .hero-deadline{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.4rem;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:50px;padding:.4rem 1rem;font-size:.72rem;font-weight:600;color:#FCA5A5;animation:fadeIn .8s ease 1s both;}
+  .scroll-cue{position:relative;z-index:2;color:var(--slate);font-size:.7rem;letter-spacing:1px;margin-top:1.5rem;animation:fadeIn .8s ease 1.2s both,bounce 2s ease-in-out infinite 2.5s;}
+  .scroll-cue span{display:block;margin-top:.3rem;font-size:1.2rem;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+
+  .section{position:relative;z-index:1;padding:4rem 1.5rem;}
+  .section-inner{max-width:700px;margin:0 auto;}
+
+  /* Product showcase with image */
+  .showcase-section{background:var(--card);}
+  .showcase-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:1.5rem;}
+  .showcase-img{text-align:center;margin-bottom:2rem;}
+  .showcase-img img{width:min(400px,90vw);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+
+  /* Specs */
+  .specs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .spec{background:var(--bg);border:1px solid rgba(255,255,255,0.05);border-radius:14px;padding:1.3rem;text-align:center;transition:transform .3s ease,border-color .3s ease;}
+  .spec:hover{transform:translateY(-3px);border-color:var(--gold);}
+  .spec-val{font-family:'Space Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--gold);}
+  .spec-val.teal{color:var(--teal);}
+  .spec-val.green{color:var(--green);}
+  .spec-label{font-size:.65rem;color:var(--slate);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:.2rem;}
+
+  /* Favorite feature */
+  .fav-section{background:var(--bg);}
+  .fav-card{background:var(--card);border-radius:20px;padding:2.5rem 2rem;border:1px solid rgba(212,168,83,0.1);position:relative;overflow:hidden;}
+  .fav-card::before{content:'🤖';position:absolute;top:-5px;right:10px;font-size:7rem;opacity:.04;}
+  .fav-label{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;}
+  .fav-card h2{font-size:1.5rem;font-weight:800;margin-bottom:1rem;}
+  .fav-body{font-size:.9rem;line-height:1.8;color:var(--slate);}
+  .fav-body p{margin-bottom:1rem;}
+  .fav-body .hl{font-weight:700;color:var(--white);}
+
+  /* Features */
+  .features-section{background:var(--card);}
+  .features-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .feat{background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:14px;padding:1.3rem;transition:transform .3s ease,border-color .3s ease;position:relative;overflow:hidden;}
+  .feat:hover{transform:translateY(-4px);border-color:rgba(212,168,83,0.2);}
+  .feat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));transform:scaleX(0);transition:transform .4s ease;transform-origin:left;}
+  .feat:hover::before{transform:scaleX(1);}
+  .feat-emoji{font-size:1.5rem;margin-bottom:.5rem;display:block;}
+  .feat h3{font-size:.82rem;font-weight:700;margin-bottom:.2rem;}
+  .feat p{font-size:.72rem;color:var(--slate);line-height:1.5;}
+
+  /* Lifestyle images */
+  .lifestyle-section{background:var(--bg);}
+  .lifestyle-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:.3rem;}
+  .lifestyle-sub{text-align:center;color:var(--slate);font-size:.85rem;margin-bottom:2rem;}
+  .lifestyle-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .lifestyle-card{border-radius:14px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#1A1E28;}
+  .lifestyle-card img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s ease;}
+  .lifestyle-card:hover img{opacity:1;}
+  .lifestyle-card .overlay{position:absolute;bottom:0;left:0;right:0;padding:.8rem;background:linear-gradient(transparent,rgba(0,0,0,0.8));color:white;}
+  .lifestyle-card .overlay h3{font-size:.8rem;font-weight:700;margin-bottom:.1rem;}
+  .lifestyle-card .overlay p{font-size:.65rem;opacity:.7;}
+
+  /* Why me */
+  .why-section{background:var(--card);}
+  .why-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .why-list{display:flex;flex-direction:column;gap:.8rem;}
+  .why-item{display:flex;align-items:center;gap:1rem;background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:1rem 1.2rem;transition:transform .3s ease;}
+  .why-item:hover{transform:translateX(4px);}
+  .why-icon{font-size:1.3rem;min-width:32px;text-align:center;}
+  .why-text h3{font-size:.85rem;font-weight:700;}
+  .why-text p{font-size:.72rem;color:var(--slate);}
+
+  .cta{background:linear-gradient(160deg,#13161D,#1A1E28 50%,rgba(212,168,83,0.15));text-align:center;padding:4rem 2rem;position:relative;}
+  .cta-emoji{font-size:2.5rem;margin-bottom:1rem;}
+  .cta h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;margin-bottom:.6rem;}
+  .cta p{color:var(--slate);max-width:430px;margin:0 auto 1.5rem;line-height:1.7;font-size:.85rem;}
+  .cta-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .ctag{background:rgba(212,168,83,0.1);border:1px solid rgba(212,168,83,0.25);color:var(--gold-l);padding:.4rem 1rem;border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.5px;transition:all .3s ease;}
+  .ctag:hover{background:rgba(212,168,83,0.2);color:var(--gold);}
+  .footer{background:var(--bg);border-top:1px solid rgba(255,255,255,0.04);text-align:center;padding:1.2rem;font-size:.6rem;color:rgba(136,146,164,0.4);}
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:500px){.section{padding:3rem 1.2rem;}.specs-grid,.feat-grid,.lifestyle-grid{grid-template-columns:1fr 1fr;gap:.7rem;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-tag">🏆 Anniversary Giveaway</div>
+  <h1>Robolta<br>R6 PRO</h1>
+  <p class="hero-sub">Zero effort cleaning. 12,000Pa suction. Smart mapping. Self-cleaning. This is the robot vacuum I've been dreaming about.</p>
+
+  <!-- Detailed R6 Pro SVG with base station -->
+  <div class="product-hero">
+    <svg width="280" height="160" viewBox="0 0 280 160" fill="none">
+      <!-- Shadow -->
+      <ellipse cx="140" cy="148" rx="120" ry="8" fill="rgba(212,168,83,0.06)"/>
+
+      <!-- Base Station -->
+      <rect x="170" y="40" width="70" height="100" rx="8" fill="#1E2230"/>
+      <rect x="174" y="44" width="62" height="92" rx="5" fill="#252A38"/>
+      <!-- Dock opening -->
+      <rect x="178" y="110" width="54" height="25" rx="4" fill="#1A1E28"/>
+      <path d="M185 135 Q205 128 225 135" stroke="#333" stroke-width="1" fill="none"/>
+      <!-- Status light -->
+      <circle cx="205" cy="55" r="3" fill="var(--gold)" opacity=".7"/>
+      <circle cx="205" cy="55" r="6" fill="var(--gold)" opacity=".15"/>
+      <!-- Vent lines -->
+      <line x1="185" y1="70" x2="225" y2="70" stroke="#333" stroke-width=".5"/>
+      <line x1="185" y1="75" x2="225" y2="75" stroke="#333" stroke-width=".5"/>
+      <line x1="185" y1="80" x2="225" y2="80" stroke="#333" stroke-width=".5"/>
+      <line x1="185" y1="85" x2="225" y2="85" stroke="#333" stroke-width=".5"/>
+      <line x1="185" y1="90" x2="225" y2="90" stroke="#333" stroke-width=".5"/>
+      <!-- Self-clean label -->
+      <text x="205" y="105" text-anchor="middle" fill="#555" font-size="5" font-family="sans-serif">SELF-CLEAN</text>
+
+      <!-- Robot Vacuum -->
+      <ellipse cx="90" cy="130" rx="65" ry="16" fill="#1A1E28"/>
+      <ellipse cx="90" cy="125" rx="65" ry="16" fill="#252A38"/>
+      <ellipse cx="90" cy="122" rx="62" ry="14" fill="#1E2230"/>
+      <!-- Top surface -->
+      <ellipse cx="90" cy="120" rx="58" ry="12" fill="#2A2F3E"/>
+      <!-- LiDAR turret -->
+      <ellipse cx="90" cy="110" rx="14" ry="4" fill="#333844"/>
+      <rect x="82" y="106" width="16" height="6" rx="3" fill="#3A4050"/>
+      <ellipse cx="90" cy="106" rx="10" ry="3" fill="#444B5C"/>
+      <!-- Sensor line -->
+      <line x1="35" y1="120" x2="145" y2="120" stroke="#333" stroke-width=".3"/>
+      <!-- Brand text -->
+      <text x="90" y="124" text-anchor="middle" fill="var(--gold)" font-size="6" font-weight="bold" font-family="sans-serif" letter-spacing="2" opacity=".6">ROBOLTA</text>
+      <!-- Front bumper sensor -->
+      <path d="M30 118 Q30 110 40 108" stroke="var(--teal)" stroke-width="1" opacity=".3" fill="none"/>
+      <path d="M150 118 Q150 110 140 108" stroke="var(--teal)" stroke-width="1" opacity=".3" fill="none"/>
+      <!-- Cleaning path indicator -->
+      <path d="M25 145 Q50 138 90 138 Q130 138 155 145" stroke="var(--gold)" stroke-width=".5" opacity=".3" stroke-dasharray="3,3" fill="none"/>
+
+      <!-- Laser mapping lines -->
+      <line x1="90" y1="106" x2="20" y2="80" stroke="var(--teal)" stroke-width=".3" opacity=".2"/>
+      <line x1="90" y1="106" x2="50" y2="70" stroke="var(--teal)" stroke-width=".3" opacity=".15"/>
+      <line x1="90" y1="106" x2="130" y2="75" stroke="var(--teal)" stroke-width=".3" opacity=".15"/>
+      <line x1="90" y1="106" x2="160" y2="85" stroke="var(--teal)" stroke-width=".3" opacity=".2"/>
+
+      <!-- R6 PRO label -->
+      <text x="90" y="155" text-anchor="middle" fill="var(--gold)" font-size="9" font-weight="bold" font-family="sans-serif" letter-spacing="2" opacity=".5">R6 PRO</text>
+    </svg>
+  </div>
+
+  <div class="hero-deadline">⏰ Ends April 30, 2026</div>
+  <div class="scroll-cue">See my entry<span>↓</span></div>
+</section>
+
+<!-- Product showcase with lifestyle image -->
+<section class="section showcase-section">
+  <div class="section-inner">
+    <h2 class="reveal">The R6 PRO — Zero Effort Cleaning</h2>
+    <div class="showcase-img reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" alt="Smart robot vacuum on floor" onerror="this.parentElement.style.display='none'">
+    </div>
+    <div class="specs-grid reveal">
+      <div class="spec"><div class="spec-val">12,000</div><div class="spec-label">Pa Suction</div></div>
+      <div class="spec"><div class="spec-val teal">Smart</div><div class="spec-label">Mapping + LiDAR</div></div>
+      <div class="spec"><div class="spec-val green">3+ hrs</div><div class="spec-label">Runtime</div></div>
+      <div class="spec"><div class="spec-val">Self</div><div class="spec-label">Cleaning Base</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Favorite Feature -->
+<section class="section fav-section">
+  <div class="section-inner">
+    <div class="fav-card reveal">
+      <div class="fav-label">My Favorite Feature</div>
+      <h2>Smart Mapping + Obstacle Detection — the brain behind the clean.</h2>
+      <div class="fav-body">
+        <p>As an automation engineer, I appreciate things that are <span class="hl">intelligent by design</span>. The R6 PRO doesn't just vacuum — it thinks. It maps your home, remembers every room, detects obstacles, and plans the most efficient cleaning path.</p>
+        <p>It's basically the <span class="hl">Selenium WebDriver of cleaning</span> — navigating complex layouts, avoiding obstacles, and executing flawlessly every time. Except this one doesn't need me to write test cases for it. 😄</p>
+        <p>Add <span class="hl">12,000Pa suction</span> that devours Chennai dust, <span class="hl">3+ hours of runtime</span> that covers my entire flat twice over, and a <span class="hl">self-cleaning base</span> that handles the dirty work — this is cleaning automation at its finest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section features-section">
+  <div class="section-inner">
+    <h2 class="reveal">R6 PRO Feature Breakdown</h2>
+    <div class="feat-grid">
+      <div class="feat reveal"><span class="feat-emoji">🌪️</span><h3>12,000Pa Suction</h3><p>Industrial-grade power in a home robot. Dust, hair, crumbs — nothing survives.</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🗺️</span><h3>Smart Mapping</h3><p>LiDAR navigation builds a precise map. Knows your home better than you do.</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🧠</span><h3>Obstacle Detection</h3><p>AI-powered sensors dodge shoes, cables, pet toys — no babysitting needed.</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🔋</span><h3>3+ Hours Runtime</h3><p>Massive battery covers large homes in a single charge. No mid-clean breaks.</p></div>
+      <div class="feat reveal"><span class="feat-emoji">🧹</span><h3>Self-Cleaning Base</h3><p>Empties itself, washes mop pads, dries them. Truly zero maintenance.</p></div>
+      <div class="feat reveal"><span class="feat-emoji">📱</span><h3>App Control</h3><p>Schedule, customize, zone-clean — all from your phone while you're at work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lifestyle -->
+<section class="section lifestyle-section">
+  <div class="section-inner">
+    <h2 class="reveal">Rooms the R6 PRO Would Conquer</h2>
+    <p class="lifestyle-sub reveal">Every corner of my Chennai flat, automated</p>
+    <div class="lifestyle-grid">
+      <div class="lifestyle-card reveal">
+        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=400&q=80" alt="Living room" onerror="this.style.background='#1A1E28'">
+        <div class="overlay"><h3>Living Room</h3><p>The highest traffic zone, daily dust magnet</p></div>
+      </div>
+      <div class="lifestyle-card reveal">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=400&q=80" alt="Bedroom" onerror="this.style.background='#1A1E28'">
+        <div class="overlay"><h3>Bedroom</h3><p>Clean floors, better sleep, zero allergens</p></div>
+      </div>
+      <div class="lifestyle-card reveal">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt="Kitchen" onerror="this.style.background='#1A1E28'">
+        <div class="overlay"><h3>Kitchen</h3><p>Crumbs and spills handled before I notice them</p></div>
+      </div>
+      <div class="lifestyle-card reveal">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80" alt="Home office" onerror="this.style.background='#1A1E28'">
+        <div class="overlay"><h3>Home Office</h3><p>Clean workspace = clear mind for coding</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why me -->
+<section class="section why-section">
+  <div class="section-inner">
+    <h2 class="reveal">Why This Automation Engineer Deserves an R6 PRO</h2>
+    <div class="why-list">
+      <div class="why-item reveal"><span class="why-icon">💻</span><div class="why-text"><h3>I automate software all day</h3><p>Let me automate my floors too. It's only fair.</p></div></div>
+      <div class="why-item reveal"><span class="why-icon">🌡️</span><div class="why-text"><h3>Chennai dust is relentless</h3><p>Windows open = dust everywhere. Need daily cleaning I can't manually do.</p></div></div>
+      <div class="why-item reveal"><span class="why-icon">⏰</span><div class="why-text"><h3>10+ hour work days</h3><p>No time for manual cleaning. The R6 PRO works while I work.</p></div></div>
+      <div class="why-item reveal"><span class="why-icon">🤖</span><div class="why-text"><h3>I respect smart machines</h3><p>LiDAR mapping + obstacle detection? I'll appreciate every algorithm.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-emoji">🤖✨</div>
+  <h2>Enter Now & Win Smarter Cleaning!</h2>
+  <p>The R6 PRO is the intersection of AI and cleanliness — and this automation engineer is ready to let it do its thing. Pick me, @robolta!</p>
+  <div class="cta-tags">
+    <span class="ctag">@robolta.official</span>
+    <span class="ctag">#Robolta</span>
+    <span class="ctag">#AnniversaryGiveaway</span>
+    <span class="ctag">#SmartHomeIndia</span>
+    <span class="ctag">#R6Pro</span>
+  </div>
+</section>
+
+<footer class="footer">Made with 🤖 for the Robolta Anniversary Giveaway — Ends April 30, 2026</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);o.unobserve(el.target);}});},{threshold:.12});
+r.forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
